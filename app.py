@@ -1,3 +1,4 @@
+__version__ = "0.3.0"
 import argparse
 import ipaddress
 import json
@@ -32,6 +33,7 @@ def analyze(values):
 def main():
     parser=argparse.ArgumentParser(description='Analyze URL risk signals without making a network request.')
     parser.add_argument('url',nargs='?'); parser.add_argument('--web',action='store_true'); parser.add_argument('--port',type=int,default=8085)
+    parser.add_argument('--version',action='version',version=__version__)
     args=parser.parse_args()
     if args.web: serve('Phishing URL Analyzer',[('url','URL','url','https://example.com/login')],analyze,args.port)
     elif args.url: print(json.dumps(analyze({'url':args.url}),indent=2))
